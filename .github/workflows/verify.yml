@@ -1,0 +1,20 @@
+name: Verifica
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Controlli su tabella e conversioni
+        run: node scripts/verify.mjs
+      - name: La documentazione deve essere aggiornata
+        run: |
+          node scripts/generate-docs.mjs
+          git diff --exit-code docs/ASCII-TABLE.md
