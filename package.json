@@ -1,0 +1,13 @@
+{
+  "name": "testo-binario",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Convertitore da testo a binario con tabella ASCII completa: statico, documentato, zero dipendenze.",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "docs": "node scripts/generate-docs.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
