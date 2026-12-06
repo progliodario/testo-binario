@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testo → Binario · Convertitore ASCII</title>
+    <meta
+      name="description"
+      content="Converti in tempo reale il testo scritto con la tastiera nei codici decimali ASCII e in binario. Include la tabella completa dei 95 caratteri ASCII stampabili."
+    />
+    <meta name="theme-color" content="#080a08" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080a08'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' fill='%23b4ff5e' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#convertitore">Vai al convertitore</a>
+
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">ASCII · decimale · 8 bit</p>
+        <h1>Testo <span class="arrow" aria-hidden="true">→</span> Binario</h1>
+        <p class="lead">
+          Scrivi con la tastiera: ogni carattere diventa il suo <strong>codice decimale ASCII</strong> e poi la sua
+          sequenza di bit. Tutto nel tuo browser, nessun dato inviato, niente da installare.
+        </p>
+        <p class="hero-bits" aria-hidden="true">
+          01000011 01101001 01100001 01101111 00101100 00100000 01100010 01101001 01101110 01100001 01110010 01101001
+          01101111 00100001
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Convertitore: tre pannelli (testo, decimale, binario) gestiti da js/app.js.
+           Per aggiungere una modalità leggi AGENTS.md, sezione "Come estendere". -->
+      <section id="convertitore" class="wrap card" aria-labelledby="converter-title">
+        <div class="card-head">
+          <h2 id="converter-title">Convertitore</h2>
+          <div class="tabs" role="tablist" aria-label="Modalità di conversione">
+            <button type="button" role="tab" id="tab-testo" aria-selected="true" aria-controls="panel-testo" data-mode="testo">
+              Testo → Binario
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-decimale"
+              aria-selected="false"
+              aria-controls="panel-decimale"
+              data-mode="decimale"
+              tabindex="-1"
+            >
+              Decimale → Binario
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-binario"
+              aria-selected="false"
+              aria-controls="panel-binario"
+              data-mode="binario"
+              tabindex="-1"
+            >
+              Binario → Testo
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-testo" role="tabpanel" aria-labelledby="tab-testo" class="panel">
+          <label class="field-label" for="text-input">Testo da convertire</label>
+          <textarea id="text-input" rows="3" spellcheck="false" autocomplete="off" placeholder="Scrivi qui: lettere, numeri, simboli...">Ciao!</textarea>
+
+          <div class="options">
+            <label class="option">
+              Larghezza
+              <select id="bit-width">
+                <option value="8" selected>8 bit (byte ASCII)</option>
+                <option value="7">7 bit (ASCII puro)</option>
+                <option value="min">bit minimi</option>
+              </select>
+            </label>
+            <button type="button" class="ghost" id="clear-text">Svuota</button>
+          </div>
+
+          <div class="output-block">
+            <div class="output-head">
+              <span class="output-title">Codice binario</span>
+              <button type="button" class="copy" data-copy="text-output">Copia</button>
+            </div>
+            <output id="text-output" class="bits" for="text-input" aria-live="polite"></output>
+          </div>
+          <p class="stats" id="text-stats"></p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Conversione carattere per carattere</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Car.</th>
+                  <th scope="col">Decimale</th>
+                  <th scope="col">Esadecimale</th>
+                  <th scope="col">Binario</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="text-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="panel-decimale" role="tabpanel" aria-labelledby="tab-decimale" class="panel" hidden>
+          <label class="field-label" for="decimal-input">Numeri decimali (separati da spazi o virgole)</label>
+          <textarea id="decimal-input" rows="2" spellcheck="false" autocomplete="off" placeholder="72 101 108 108 111">72 101 108 108 111</textarea>
+
+          <div class="options">
+            <label class="option">
+              Larghezza
+              <select id="decimal-width">
+                <option value="8" selected>8 bit</option>
+                <option value="7">7 bit</option>
+                <option value="min">bit minimi</option>
+              </select>
+            </label>
+            <button type="button" class="ghost" id="clear-decimal">Svuota</button>
+          </div>
+
+          <div class="output-block">
+            <div class="output-head">
+              <span class="output-title">Codice binario</span>
+              <button type="button" class="copy" data-copy="decimal-output">Copia</button>
+            </div>
+            <output id="decimal-output" class="bits" for="decimal-input" aria-live="polite"></output>
+          </div>
+          <p class="stats" id="decimal-stats"></p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Conversione numero per numero</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Decimale</th>
+                  <th scope="col">Binario</th>
+                  <th scope="col">Esadecimale</th>
+                  <th scope="col">Car.</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="decimal-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="panel-binario" role="tabpanel" aria-labelledby="tab-binario" class="panel" hidden>
+          <label class="field-label" for="binary-input">Codice binario (0 e 1)</label>
+          <textarea id="binary-input" rows="2" spellcheck="false" autocomplete="off" placeholder="01001000 01101001">01001000 01100101 01101100 01101100 01101111</textarea>
+
+          <div class="options">
+            <p class="option-note">Ogni gruppo di 8 bit è un byte: viene letto come carattere secondo la codifica UTF-8.</p>
+            <button type="button" class="ghost" id="clear-binary">Svuota</button>
+          </div>
+
+          <div class="output-block">
+            <div class="output-head">
+              <span class="output-title">Testo decodificato</span>
+              <button type="button" class="copy" data-copy="binary-output">Copia</button>
+            </div>
+            <output id="binary-output" class="bits bits--text" for="binary-input" aria-live="polite"></output>
+          </div>
+          <p class="notice" id="binary-notice" role="status"></p>
+          <p class="stats" id="binary-stats"></p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Byte decodificati</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Gruppo</th>
+                  <th scope="col">Byte</th>
+                  <th scope="col">Car.</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="binary-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabella ASCII: righe generate da js/ascii.js. La ricerca filtra per
+           carattere, nome, categoria, decimale, esadecimale, ottale e binario. -->
+      <section id="tabella" class="wrap card" aria-labelledby="ascii-title">
+        <div class="card-head">
+          <div>
+            <h2 id="ascii-title">Tabella ASCII stampabile</h2>
+            <p class="hint">95 caratteri, codici 32–126. Clicca un carattere per aggiungerlo al convertitore.</p>
+          </div>
+        </div>
+
+        <div class="table-toolbar">
+          <label class="search">
+            Cerca
+            <input
+              type="search"
+              id="ascii-search"
+              placeholder="es. 65, A, chiocciola, 01000001"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <span class="count" id="ascii-count" aria-live="polite"></span>
+        </div>
+
+        <div class="table-wrap tall">
+          <table id="ascii-table">
+            <caption class="visually-hidden">Tabella dei caratteri ASCII stampabili con decimale, esadecimale, ottale e binario</caption>
+            <thead>
+              <tr>
+                <th scope="col">Car.</th>
+                <th scope="col">Dec</th>
+                <th scope="col">Hex</th>
+                <th scope="col">Ott</th>
+                <th scope="col">Binario</th>
+                <th scope="col">HTML</th>
+                <th scope="col">Nome</th>
+              </tr>
+            </thead>
+            <tbody id="ascii-rows"></tbody>
+          </table>
+        </div>
+
+        <details class="controls">
+          <summary>Caratteri di controllo (0–31 e 127)</summary>
+          <p>
+            Non sono stampabili: comandano il testo (a capo, tabulazione, campanella) e non hanno un simbolo visibile.
+            Un carattere di controllo occupa comunque un codice, quindi un byte.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Caratteri ASCII di controllo</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dec</th>
+                  <th scope="col">Abbr</th>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Hex</th>
+                  <th scope="col">Binario</th>
+                </tr>
+              </thead>
+              <tbody id="control-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="wrap card" aria-labelledby="how-title">
+        <h2 id="how-title">Come funziona</h2>
+        <div class="notes">
+          <div class="note">
+            <h3>1. Ogni carattere ha un numero</h3>
+            <p>
+              La tabella ASCII assegna un codice da 0 a 127 ai caratteri della tastiera. La <code>A</code> maiuscola è
+              65, la <code>a</code> minuscola è 97, lo spazio è 32.
+            </p>
+          </div>
+          <div class="note">
+            <h3>2. Dal decimale ai bit</h3>
+            <p>
+              Il numero si scrive in base 2 con le potenze di 2. 65 = 64 + 1, quindi
+              <code>01000001</code>: otto bit, cioè un byte.
+            </p>
+          </div>
+          <div class="note">
+            <h3>3. Il testo è una sequenza</h3>
+            <p>
+              Ogni byte corrisponde a un carattere, nell'ordine in cui lo scrivi. Le lettere accentate non sono ASCII:
+              occupano due byte nella codifica UTF-8 e il sito te lo segnala.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <span>Nessun dato lascia il browser · sito statico, zero dipendenze</span>
+      <span>Codice e documentazione: <a href="https://github.com/progliodario/testo-binario">github.com/progliodario/testo-binario</a></span>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
