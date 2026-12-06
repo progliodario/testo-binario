@@ -3,42 +3,85 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Testo → Binario · Convertitore ASCII</title>
+    <title>Testo in binario · Convertitore ASCII</title>
     <meta
       name="description"
       content="Converti in tempo reale il testo scritto con la tastiera nei codici decimali ASCII e in binario. Include la tabella completa dei 95 caratteri ASCII stampabili."
     />
-    <meta name="theme-color" content="#080a08" />
+    <meta name="theme-color" content="#f7f5ef" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080a08'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' fill='%23b4ff5e' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314170f'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23f7f5ef' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#convertitore">Vai al convertitore</a>
 
-    <header class="hero">
-      <div class="wrap">
-        <p class="eyebrow">ASCII · decimale · 8 bit</p>
-        <h1>Testo <span class="arrow" aria-hidden="true">→</span> Binario</h1>
-        <p class="lead">
-          Scrivi con la tastiera: ogni carattere diventa il suo <strong>codice decimale ASCII</strong> e poi la sua
-          sequenza di bit. Tutto nel tuo browser, nessun dato inviato, niente da installare.
-        </p>
-        <p class="hero-bits" aria-hidden="true">
-          01000011 01101001 01100001 01101111 00101100 00100000 01100010 01101001 01101110 01100001 01110010 01101001
-          01101111 00100001
-        </p>
+    <!-- Barra di navigazione: link alle tre sezioni della pagina. -->
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">01</span>
+          <span class="brand-name">Testo<span class="brand-slash" aria-hidden="true">/</span>Binario</span>
+        </a>
+        <nav class="topnav" aria-label="Sezioni della pagina">
+          <a href="#convertitore">Convertitore</a>
+          <a href="#tabella">Tabella ASCII</a>
+          <a href="#come-funziona">Come funziona</a>
+          <a class="topnav-out" href="https://github.com/progliodario/testo-binario">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </header>
 
-    <main>
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="kicker">Convertitore ASCII · decimale · binario</p>
+        <h1 id="hero-title">Ogni carattere<br />è <em>otto bit</em>.</h1>
+        <p class="lead">
+          Scrivi con la tastiera: ogni lettera diventa il suo <strong>codice decimale ASCII</strong> e poi la sua
+          sequenza di bit. Con la tabella completa dei 95 caratteri stampabili, tutto nel browser.
+        </p>
+
+        <!-- Esempi statici, solo decorativi: i valori sono verificati in scripts/verify.mjs. -->
+        <p class="specimen-caption">Esempi · carattere, codice decimale, binario</p>
+        <div class="specimen" aria-hidden="true">
+          <div class="specimen-item">
+            <span class="specimen-char">A</span>
+            <span class="specimen-dec">65</span>
+            <span class="specimen-bin">01000001</span>
+          </div>
+          <div class="specimen-item">
+            <span class="specimen-char">a</span>
+            <span class="specimen-dec">97</span>
+            <span class="specimen-bin">01100001</span>
+          </div>
+          <div class="specimen-item">
+            <span class="specimen-char">0</span>
+            <span class="specimen-dec">48</span>
+            <span class="specimen-bin">00110000</span>
+          </div>
+          <div class="specimen-item">
+            <span class="specimen-char">?</span>
+            <span class="specimen-dec">63</span>
+            <span class="specimen-bin">00111111</span>
+          </div>
+        </div>
+
+        <p class="ticker" aria-hidden="true">
+          01000011 01101001 01100001 01101111 00101100 00100000 01100010 01101001 01101110 01100001 01110010 01101001
+          01101111 00100001
+        </p>
+      </section>
+
       <!-- Convertitore: tre pannelli (testo, decimale, binario) gestiti da js/app.js.
            Per aggiungere una modalità leggi AGENTS.md, sezione "Come estendere". -->
       <section id="convertitore" class="wrap card" aria-labelledby="converter-title">
-        <div class="card-head">
-          <h2 id="converter-title">Convertitore</h2>
+        <div class="section-head">
+          <div class="section-title">
+            <p class="section-kicker">01 · Convertitore</p>
+            <h2 id="converter-title">Da testo a bit</h2>
+          </div>
           <div class="tabs" role="tablist" aria-label="Modalità di conversione">
             <button type="button" role="tab" id="tab-testo" aria-selected="true" aria-controls="panel-testo" data-mode="testo">
               Testo → Binario
@@ -192,8 +235,9 @@
       <!-- Tabella ASCII: righe generate da js/ascii.js. La ricerca filtra per
            carattere, nome, categoria, decimale, esadecimale, ottale e binario. -->
       <section id="tabella" class="wrap card" aria-labelledby="ascii-title">
-        <div class="card-head">
-          <div>
+        <div class="section-head">
+          <div class="section-title">
+            <p class="section-kicker">02 · Riferimento</p>
             <h2 id="ascii-title">Tabella ASCII stampabile</h2>
             <p class="hint">95 caratteri, codici 32–126. Clicca un carattere per aggiungerlo al convertitore.</p>
           </div>
@@ -231,6 +275,14 @@
           </table>
         </div>
 
+        <ul class="legend" aria-label="Legenda delle categorie">
+          <li data-kind="cifra">cifre</li>
+          <li data-kind="maiuscola">maiuscole</li>
+          <li data-kind="minuscola">minuscole</li>
+          <li data-kind="punteggiatura">punteggiatura</li>
+          <li data-kind="spazio">spazio</li>
+        </ul>
+
         <details class="controls">
           <summary>Caratteri di controllo (0–31 e 127)</summary>
           <p>
@@ -255,25 +307,30 @@
         </details>
       </section>
 
-      <section class="wrap card" aria-labelledby="how-title">
-        <h2 id="how-title">Come funziona</h2>
+      <section id="come-funziona" class="wrap card" aria-labelledby="how-title">
+        <div class="section-head">
+          <div class="section-title">
+            <p class="section-kicker">03 · Metodo</p>
+            <h2 id="how-title">Come funziona</h2>
+          </div>
+        </div>
         <div class="notes">
           <div class="note">
-            <h3>1. Ogni carattere ha un numero</h3>
+            <h3>Ogni carattere ha un numero</h3>
             <p>
               La tabella ASCII assegna un codice da 0 a 127 ai caratteri della tastiera. La <code>A</code> maiuscola è
               65, la <code>a</code> minuscola è 97, lo spazio è 32.
             </p>
           </div>
           <div class="note">
-            <h3>2. Dal decimale ai bit</h3>
+            <h3>Dal decimale ai bit</h3>
             <p>
               Il numero si scrive in base 2 con le potenze di 2. 65 = 64 + 1, quindi
               <code>01000001</code>: otto bit, cioè un byte.
             </p>
           </div>
           <div class="note">
-            <h3>3. Il testo è una sequenza</h3>
+            <h3>Il testo è una sequenza</h3>
             <p>
               Ogni byte corrisponde a un carattere, nell'ordine in cui lo scrivi. Le lettere accentate non sono ASCII:
               occupano due byte nella codifica UTF-8 e il sito te lo segnala.
@@ -284,8 +341,11 @@
     </main>
 
     <footer class="site-footer wrap">
-      <span>Nessun dato lascia il browser · sito statico, zero dipendenze</span>
-      <span>Codice e documentazione: <a href="https://github.com/progliodario/testo-binario">github.com/progliodario/testo-binario</a></span>
+      <p>Nessun dato lascia il browser. Sito statico, zero dipendenze.</p>
+      <p>
+        Codice e documentazione su
+        <a href="https://github.com/progliodario/testo-binario">github.com/progliodario/testo-binario</a> · licenza MIT
+      </p>
     </footer>
 
     <script type="module" src="js/app.js"></script>
